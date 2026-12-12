@@ -29,6 +29,7 @@ export interface Expense {
 }
 
 export interface Settings {
+  id: string
   shopName: string
   openingBalance: number
 }
