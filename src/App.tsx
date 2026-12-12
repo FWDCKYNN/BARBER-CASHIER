@@ -12,7 +12,10 @@ export default function App() {
   return (
     <div className="mx-auto min-h-full max-w-md pb-20">
       {tab === 'home' && <Home />}
-      {tab === 'cashier' && <Cashier />}
+      {/* Kasir tetap aktif di belakang agar keranjang tidak hilang saat pindah menu */}
+      <div hidden={tab !== 'cashier'}>
+        <Cashier />
+      </div>
       {tab === 'expenses' && <Expenses />}
       {tab === 'reports' && <Reports />}
       <BottomNav active={tab} onChange={setTab} />
